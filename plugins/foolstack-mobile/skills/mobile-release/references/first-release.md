@@ -1,6 +1,6 @@
 # First store submission
 
-Start with the account and testing gates. A missing agreement, verification, or testing window can block a submission even after the binary is ready. Check the live console for the specific app, account type, and target markets.
+Start with the account and testing gates. A missing agreement, verification, or testing window can block a submission even after the binary is ready. Check the live console for the specific app, account type, and target markets. Use [platform gates](platform-gates.md) for SDK deadlines, declarations, permissions, and country requirements.
 
 ## Set up the store account
 
@@ -36,3 +36,12 @@ Run the [review readiness checklist](review-readiness.md) for support and legal 
 Use [store evidence](store-evidence.md) for checks on the shipped binary, screenshots, and RevenueCat. Once the submission is sent, check the official review status. If the store requests changes, record the specific issue and verify the fix on the resubmitted candidate.
 
 [Apple review guidelines](https://developer.apple.com/app-store/review/guidelines/) · [Apple reviewer access](https://developer.apple.com/help/app-review/before-submitting-for-review/complete-review) · [Apple IAP submission](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase/) · [Google Play app content](https://support.google.com/googleplay/android-developer/answer/9859455) · [Google Play account deletion](https://support.google.com/googleplay/android-developer/answer/13327111)
+
+
+## Publish and verify
+
+1. Decide when and where the app should go live before sending it for review. Apple offers manual release, release after approval, or an earliest automatic release date, subject to the app's release setup. Apple phased release and Google Play staged rollouts are for updates. Google Play managed publishing is unavailable for an app's first publication. Check the production countries and console status before submitting.
+2. After publication, check the listing in the intended countries, including the live version, pricing, support and privacy links. Verify a fresh install from the public store and a core flow against production. If the app sells access, verify the configured products and existing subscriber access as applicable.
+3. Check launch health by build version, including crashes, Android ANRs, backend failures, and purchase or sign-in errors relevant to the app. Agree who responds and which mitigation is available. Pausing an update rollout does not undo installed binaries. If using EAS Update for a fix, confirm the affected build's channel and compatible runtime. Rebuild for native fixes.
+
+[Apple release timing](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/select-an-app-store-version-release-option/) · [Apple phased updates](https://developer.apple.com/help/app-store-connect/update-your-app/release-a-version-update-in-phases) · [Google Play staged updates](https://support.google.com/googleplay/android-developer/answer/6346149) · [Google Play publishing controls](https://support.google.com/googleplay/android-developer/answer/9859654) · [Android vitals](https://support.google.com/googleplay/android-developer/answer/9859174) · [Expo runtime versions](https://docs.expo.dev/eas-update/runtime-versions/)
