@@ -4,6 +4,8 @@
 
 Use the EAS CLI version selected by the repo or CI. Set the app directory as the working directory in a monorepo. Use separate build and submit profile names when the repo does. The examples below assume a build profile named `production`, a TestFlight submit profile named `testflight`, and an Android submit profile named `play-internal`. Substitute actual names and the verified build ID.
 
+For a new Expo project without EAS setup, follow [the first build guide](https://docs.expo.dev/build/setup/) to link the correct Expo project and configure the build profile. Review the generated config before using it.
+
 The validator calls `eas config` for the selected platform and build profile. It checks the resolved identifier and rejects internal, development, and simulator profiles, as well as Android profiles that explicitly request an APK. Check custom workflows, Gradle commands, flavors, and native targets in the repo and confirm the resulting binary.
 
 Check the EAS environment and any platform-specific overrides. For `requiredLocalEnv`, export only the variables your local release command actually needs or run the helper inside the project's existing environment setup. The helper checks the inherited process environment. Confirm cloud-only secrets by name and availability in the relevant EAS environment or through build evidence. Keep raw config output private. [Expo environment variables](https://docs.expo.dev/eas/environment-variables/usage/)
@@ -41,7 +43,7 @@ eas submit --platform android --profile play-internal --id "$ANDROID_BUILD_ID"
 ```
 
 - **iOS.** After processing, verify the exact build in App Store Connect and check the intended TestFlight group. App Store review and public release are separate steps.
-- **Android.** Verify the build is on the intended track with the expected status. For a newly set up app, check the current Play prerequisites and whether a first manual upload is needed before API submission. A production track can affect users directly.
+- **Android.** Verify the build is on the intended track with the expected status. For a first upload with current EAS Submit, complete the Play app and Google service account setup and target internal testing. A production track can affect users directly.
 - If a build or submission command times out, check Expo and the destination for an existing job or upload before retrying.
 - For a public release, record the intended review, release timing, and rollout settings. Confirm them in the store console before the final action.
 

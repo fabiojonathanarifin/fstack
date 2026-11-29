@@ -1,27 +1,31 @@
 ---
 name: mobile-release
-description: Prepare and verify Expo EAS releases for TestFlight, App Store Connect, and Google Play. Use for mobile release preflight, store build and submission, beta distribution, and rollout checks.
+description: Prepare an Expo app for its first App Store or Google Play submission. Use to check developer account and store setup, resolve an EAS release profile, verify a store build, or find blockers before review. Also supports routine Expo release preflight.
+license: MIT
 ---
 
 # Mobile release
 
-Use [Expo release steps](references/expo-release.md) for commands and [store evidence](references/store-evidence.md) for native privacy, listing assets, and subscription checks. For a repo with an existing Fastlane workflow, inspect its Fastfile and use the verified repo commands for its lanes. The bundled validator expects EAS config.
+For a first submission, start with [the first release checklist](references/first-release.md). For an update, use the app's existing release instructions and recheck the parts affected by the change. Use [Expo release steps](references/expo-release.md) for commands and [store evidence](references/store-evidence.md) for privacy, listing assets, and RevenueCat.
 
-## Plan the release
+## Check the target
 
-1. Identify the app directory, platform, version, and destination. Find the repo's release instructions, EAS config and profiles, CI workflow, and Expo app config. Record the expected store identity from a known-good source such as the store record or last verified release. An expected identifier copied from the current build config cannot detect drift.
-2. Separate preflight, build, upload to a named destination, and publication. Run the requested stage and its prerequisites. Before uploading or promoting, identify the exact build and confirm the user's authorization covers the app and destination. For a preflight request, stop with findings and the next command.
-3. Run the validator from the Expo app directory when the project has a release target file. If it has none, use [the template](examples/mobile-release.json) to assemble the expected values from existing evidence. Mark any unconfirmed target values as pending.
+1. Identify the app directory, platform, version, and destination. Read the repo's release instructions, EAS profiles, CI workflow, and Expo app config. Get the expected app identifier from the intended store record or an independently recorded decision. For updates, the last verified release can also establish the intended identifier.
+2. Decide which stage the user wants. Check prerequisites for that stage. Treat build, beta upload, review submission, and public release as distinct actions. Run a command that changes external state only within the user's authorization for the app, action, and destination.
+3. Run the validator from the Expo app directory. Use the app's release target file or create one with [the template](examples/mobile-release.json) using the confirmed values.
 
 ```bash
 bash /path/to/mobile-release/scripts/check_env.sh ios production mobile-release.json
 ```
 
-Treat a local pass as config evidence. For an app with checked-in native projects, confirm the actual build target and variants there. Check the final artifact and the store's latest accepted build numbers before upload. When an OTA update is requested instead of a binary, confirm that the installed build has Expo Updates, and that its channel and runtime version match. Ship a new binary for native changes. See [Expo Updates](https://docs.expo.dev/eas-update/runtime-versions/).
+Treat a pass as evidence about the resolved config. Check the actual native target in apps with checked-in iOS or Android projects. Check the signed artifact and the store's existing build numbers before upload.
 
-## Verify the requested stage
+## Report readiness
 
-- For a beta candidate, identify the exact TestFlight group or Play track before distribution. Smoke-test the installed store build on a device, including one core flow and any auth, purchases, notifications, or migrations changed by the update.
-- Before review or rollout, validate store metadata, screenshots, privacy disclosures, and access for reviewers. If the app uses RevenueCat, verify the entitlement on the installed build and check downstream state if the app uses webhooks.
-- After an authorized upload, verify processing and the destination. After an authorized release, verify the live version and rollout status, then inspect the project's crash and purchase signals.
-- Report the build profile, version, build ID if available, destination, and evidence for each completed check. List anything that still needs the store console, a device, or the operator. Keep credentials, raw resolved config, and payment event bodies out of the report.
+For a beta upload, confirm the exact candidate and TestFlight group or Play track. Smoke-test the build installed from the testing destination. Check one core flow plus applicable sign-in, purchases, notifications, and other changes that affect the candidate.
+
+Before review, use a row for each applicable gate and record **verified**, **blocked**, or **pending** with the evidence or next action. Omit inapplicable checks or mark the reason. Use **ready to submit** when the applicable gates have been verified. Store approval comes from the store console. After an authorized submission or release, verify processing, review or rollout status, and the version shown at the destination.
+
+Report the build profile, version, exact build ID when available, destination, and results. Keep credentials, raw app config, reviewer passwords, and webhook bodies out of reports.
+
+For an existing Fastlane setup, use the repo's verified lanes for its build and upload steps. The bundled validator expects EAS config. For an OTA request, check the installed binary's Expo Updates setup, channel, and runtime compatibility. A native change needs a binary. [Expo Updates runtime versions](https://docs.expo.dev/eas-update/runtime-versions/)

@@ -81,7 +81,7 @@ what could this break? I changed how refunds are calculated
 | `in-app-premium-gating` | adding a locked feature or upgrade prompt |
 | `subscription-winback` | building a cancel flow or retention offer |
 | `expo-react-native` | working in an Expo or React Native app |
-| [`mobile-release`](plugins/foolstack-mobile/skills/mobile-release/) | checking an Expo build before TestFlight or Google Play |
+| [`mobile-release`](plugins/foolstack-mobile/skills/mobile-release/) | preparing an Expo app for its first App Store or Google Play submission |
 
 Rules load themselves. Commands (the ones with a `/`) wait for you.
 
