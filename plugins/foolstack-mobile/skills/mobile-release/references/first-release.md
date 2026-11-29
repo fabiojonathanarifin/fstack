@@ -16,13 +16,13 @@ Start with the account and testing gates. A missing agreement, verification, or 
 
 1. Run the config check and confirm current Apple upload SDK or Google Play target API requirements. Build the correct signed artifact using [the EAS runbook](expo-release.md).
 2. Verify identifiers, version, and signing on the exact candidate. Use the intended testing destination. For a first Google Play upload, current EAS Submit supports an internal testing release after the app record and Google service account are set up. If the installed CLI or account requires a manual upload, use the Play Console. [Expo Android submission](https://docs.expo.dev/submit/android/)
-3. Install from TestFlight or the Play testing track on a supported physical device. Open the app as a new user and complete the core flow. Verify sign-in, purchases, restore, account deletion, permissions, and links wherever relevant. For a production-access application, save tester feedback and what you changed.
+3. Install from TestFlight or the Play testing track on a supported physical device. Open the app as a new user and complete the core flow. Verify sign-in, purchases, restore, account deletion, permissions, and links wherever relevant. Confirm there is no rating request during first launch or onboarding if the app asks for ratings. For a production-access application, save tester feedback and what you changed.
 
 [Apple upload requirements](https://developer.apple.com/news/upcoming-requirements/) · [Google Play target API requirements](https://support.google.com/googleplay/android-developer/answer/11926878)
 
 ## Complete the review submission
 
-Run the [review readiness checklist](review-readiness.md) for support and legal pages, paywall disclosures, reviewer access, and device behavior. Record which checks apply to this app.
+Run the [review readiness checklist](review-readiness.md) for support and legal pages, paywall disclosures and cancellation, reviewer access, rating prompt timing, and device behavior. Record which checks apply to this app.
 
 | Gate | Evidence to record |
 | --- | --- |

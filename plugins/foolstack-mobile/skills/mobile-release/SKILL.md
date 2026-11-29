@@ -6,7 +6,7 @@ license: MIT
 
 # Mobile release
 
-For a first submission, start with [the first release checklist](references/first-release.md). For an update, use the app's existing release instructions and recheck the parts affected by the change. Use [Expo release steps](references/expo-release.md) for commands and [store evidence](references/store-evidence.md) for native privacy, listing assets, and RevenueCat. Use [review readiness](references/review-readiness.md) for live website and legal links, reviewer access, paywalls, and candidate checks before review.
+For a first submission, start with [the first release checklist](references/first-release.md). For an update, use the app's existing release instructions and recheck the parts affected by the change. Use [Expo release steps](references/expo-release.md) for commands and [store evidence](references/store-evidence.md) for native privacy, listing assets, and RevenueCat. Use [review readiness](references/review-readiness.md) for live website and legal links, reviewer access, paywalls, rating prompts, and candidate checks before review.
 
 ## Check the target
 
