@@ -1,6 +1,6 @@
 # mobile-release
 
-Prepare an Expo app for its first App Store or Google Play submission. Use the [first-release checklist](references/first-release.md) and run the [EAS preflight](SKILL.md) before starting a build.
+Prepare an Expo app for its first App Store or Google Play submission. Use the [first-release checklist](references/first-release.md), the [review readiness checklist](references/review-readiness.md), and the [EAS preflight](SKILL.md) before starting a build.
 
 To try the config check offline from this directory, run this sample with Bash and Node.js 20+.
 

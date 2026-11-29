@@ -22,9 +22,11 @@ Start with the account and testing gates. A missing agreement, verification, or 
 
 ## Complete the review submission
 
+Run the [review readiness checklist](review-readiness.md) for support and legal pages, paywall disclosures, reviewer access, and device behavior. Record which checks apply to this app.
+
 | Gate | Evidence to record |
 | --- | --- |
-| Listing | Complete required metadata, screenshots, age or content rating, support and privacy URLs, languages, and availability. Check every required asset slot in the console. |
+| Listing | Complete required metadata, screenshots, age or content rating, languages, and availability. Verify live support, privacy, and applicable terms links. Check every required asset slot in the console. |
 | Privacy and policy | Match the binary and its SDKs to App Privacy or Play Data safety answers. Complete applicable declarations such as export compliance, ads, target audience, or sensitive permissions. Check additional requirements for the app category and markets. |
 | Reviewer access | Provide stable access to restricted features, concise review steps, and any required sample data or hardware instructions. Enter credentials in the store's reviewer fields. |
 | Accounts | If users can create an account, verify the applicable deletion paths and store disclosures. Check Apple in-app deletion and Google's in-app and web deletion requirements where applicable. |
