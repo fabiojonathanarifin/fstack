@@ -40,6 +40,11 @@ New here? The [one-page guide](GUIDE.md) walks through a normal day.
 The agent restates your goal, the smallest change that meets it, and what it's assuming. Then it waits. Use it before anything big or fuzzy.
 
 ```
+/reframe agents keep picking up the same task twice
+```
+The agent teaches you the terms experts use for this (leases, idempotency keys, at-least-once delivery), what neighboring fields call it, what you haven't thought about yet, and rewrites your description so you can ask for exactly the right thing.
+
+```
 write the paywall for my habit tracker
 ```
 No command needed. The copy rules load: no em dashes, no "unlock", lead with what the user gets.
@@ -67,6 +72,7 @@ what could this break? I changed how refunds are calculated
 | `perf-investigation` | fixing anything slow: measure, change one thing, re-measure |
 | `decision-log` | running long or unattended work you'll review later |
 | `/in-your-own-words` | typing it, to check the agent understood your goal |
+| `/reframe` | typing it, to learn the expert words for what you're building and get your description rewritten with them |
 | `/create-verification-skill` | setting up a repo so agents can drive and prove the real app (web or mobile) |
 | `/maintain-verification-skill` | keeping that app's feature map accurate as it changes |
 | `/correct` | tired of correcting the same agent mistake |
@@ -106,7 +112,7 @@ These are my rules. Some of them are strong opinions: hard paywalls, no springs,
 
 ## Credits
 
-The verification, correct, reflect, blast-radius and decision-log skills, and several engineering principles, are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT). If foolstack makes your agents build better products, pstack makes them better engineers. They work well together. The `copywriting-rules` skill pairs well with [humanizer](https://github.com/blader/humanizer).
+The verification, correct, reflect, reframe, blast-radius and decision-log skills, and several engineering principles, are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT). If foolstack makes your agents build better products, pstack makes them better engineers. They work well together. The `copywriting-rules` skill pairs well with [humanizer](https://github.com/blader/humanizer).
 
 ## License
 

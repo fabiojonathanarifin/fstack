@@ -17,7 +17,7 @@ Two kinds of skills.
 
 ## A normal day
 
-1. Give the agent a task. If it's big or fuzzy, type `/in-your-own-words` first and confirm it understood.
+1. Give the agent a task. If it's big or fuzzy, type `/in-your-own-words` first and confirm it understood. If you don't know what the thing you want is called, type `/reframe` first: knowing the right words gets you a better build.
 2. It builds, using the rules that apply.
 3. Before a risky change ships (payments, login, user data, database migrations), it runs `blast-radius` and proves the one fact the change is safe because of.
 4. For UI work, it proves the result in the running app with your project's verify skill and shows you the screenshots.
